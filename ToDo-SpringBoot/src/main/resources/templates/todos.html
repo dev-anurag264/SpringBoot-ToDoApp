@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Todos</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <h1>To-Do List</h1>
+
+    <a href="/todos/new" class="btn">Add New</a>
+
+    <table>
+      <thead>
+        <tr><th>Title</th><th>Completed</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="todo : ${todos}">
+          <td th:text="${todo.title}">Sample title</td>
+          <td th:text="${todo.completed ? 'Yes' : 'No'}"></td>
+          <td>
+            <form th:action="@{|/todos/toggle/${todo.id}|}" method="post" style="display:inline">
+              <button type="submit">Toggle</button>
+            </form>
+
+            <a th:href="@{|/todos/edit/${todo.id}|}">Edit</a>
+
+            <form th:action="@{|/todos/delete/${todo.id}|}" method="post" style="display:inline" onsubmit="return confirm('Delete?')">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

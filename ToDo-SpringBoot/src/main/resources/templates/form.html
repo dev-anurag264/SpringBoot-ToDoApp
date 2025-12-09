@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${todo.id} != null ? 'Edit Todo' : 'New Todo'">Form</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <h1 th:text="${todo.id} != null ? 'Edit Todo' : 'Create Todo'">Form</h1>
+
+    <form th:action="${todo.id} != null ? @{'/todos/update/' + ${todo.id}} : @{'/todos'}" method="post" th:object="${todo}">
+      <div>
+        <label>Title</label>
+        <input type="text" th:field="*{title}" />
+        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+      </div>
+
+      <div>
+        <label>Completed</label>
+        <input type="checkbox" th:field="*{completed}" />
+      </div>
+
+      <div>
+        <button type="submit">Save</button>
+        <a href="/todos">Cancel</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
